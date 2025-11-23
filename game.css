@@ -1,0 +1,95 @@
+img {
+  margin: 10px 10px 10px 10px ;
+  height: 90px;
+  border-radius: 45px;
+  width: 90px;
+}
+button {
+  width: 90px;
+  height: 90px;
+  border-radius: 45px;
+  margin-left: 50px;
+  background-color: pink;
+  border-color: none;
+  color: white;
+  cursor: pointer;
+}
+h1 {
+  color: white;
+}
+.game {
+  background-color: green;
+  margin-left: 550px;
+  margin-right: 400px;
+  margin-top: 50px;
+  padding-left: 25px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: row;
+  width: 100px;
+  
+}
+.game:hover {
+  opacity: 0.8;
+}
+h2 {
+  font-family: Roboto, arial;
+  font-size: 30px;
+  color: green;
+}
+.start {
+  color: white;
+  font-size: 30px;
+  padding-left: 10px;
+}
+.start:hover {
+  opacity: 0.5;
+}
+.id {
+  color: white;
+}
+body {
+  margin-left: 85px;
+  margin-bottom: 2000px;
+  margin-top: 70px;
+}
+.header {
+background-color: rgb(240, 238, 236);
+top: 0;
+left: 0;
+right: 0;
+position: fixed;
+height: 60px;
+display: flex;
+flex-direction: row
+}
+.side-bar {
+  background-color: rgb(3, 56, 21);
+color: white;
+height: 700px;
+top: 0;
+left: 0;
+right: 2;
+position: fixed;
+width: 80px;
+margin-top: 60px;
+
+}
+.Search {
+width: 600px;
+margin-left: 400px;
+margin-top: 20px;
+height: 20px;
+border-color: white;
+border-radius: 20px;
+}
+.Caaat {
+  border-radius: 0px;
+  border-style: outset;
+  height: 70px;
+  width: 70px;
+}
+
+

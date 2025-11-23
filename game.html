@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title></title>
+<link rel="stylesheet" href="game.css">
+<style>
+  .res-ult{
+    color: white;
+    font-size: 35px;
+    font-family: arial;
+  }
+  h1{
+    margin-top: -50px;
+  }
+</style>
+</head>
+
+<body style="
+background-color: rgb(6, 109, 37);
+">
+
+</div>
+  <h1>Cat-Flower-Parrot <span
+  style="
+  font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+  color: greenyellow;
+  font-size: 90px;
+  ">Game</span></h1>
+  <div>
+    <img src="Photos/Cat.jpg" onclick="
+      playGame('Cat')
+      ">
+                
+    <img src="Photos/Flower.jpg" onclick="
+       playGame('Flower')
+      ">    
+      
+                  
+    <img src="Photos/Parrot.jpg" onclick="
+        playGame('Parrot')
+      ">
+
+    <p class="js-result"></p>
+    <p class="js-move"></p>
+    <p class="js-scoreBoard"></p>
+    <p class="js-Total"></p>
+  </div>
+
+  <script>
+  let opponent = 'John';
+
+  const score = {
+    wins: 0,
+    losses: 0,
+    ties: 0
+  }
+
+function playGame (playerMove) {
+  move();
+  let result = ''
+  if (playerMove === 'Cat') {
+       if (computerMove === 'Cat') {
+            result = 'Draw.';
+          }
+          else if (computerMove === 'Flower') {
+            result = 'You lose.'; 
+          } else if (computerMove === 'Parrot') {
+            result = 'You win.';
+           }
+          
+  }
+  else if (playerMove === 'Flower') {
+    
+            if (computerMove === 'Cat') {
+              result = 'You win.';
+            }
+            else if (computerMove === 'Flower') {
+              result = 'Draw.';
+            } else if (computerMove === 'Parrot') {
+              result = 'You lose.';
+            }
+  }
+  else if (playerMove === 'Parrot') {
+      if (computerMove === 'Cat') {
+        result = 'You lose.';
+      }
+      else if (computerMove === 'Flower') {
+        result = 'You win.';
+      } else if (computerMove === 'Parrot') {
+        result = 'Draw.';
+      }
+
+  }
+  
+       if (result === 'You win.') {
+        score.wins += 1
+       }
+       else if (result === 'You lose.') {
+        score.losses += 1
+       }
+       else if (result === 'Draw.') {
+        score.ties += 1
+       }
+
+    
+
+       let Score_Board = `Wins: ${score.wins}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+           Losses: ${score.losses}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+           Draws: ${score.ties}`
+
+   let youMove = `<span style="font-size:40px; color:greenyellow">${playerMove}</span>`
+   let CompMove = `<span style="font-size:40px; color:greenyellow">${computerMove}</span>`
+   let I = `<span class="res-ult">You:</span>`
+   let comp = `<span class="res-ult">Computer:</span>`
+
+   let stylresult = `<span class="res-ult">${result}</span>`
+ document.querySelector('.js-result').innerHTML = stylresult
+ let totalMove = `${I} ${youMove}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     ${comp} ${CompMove}`
+ document.querySelector('.js-move').innerHTML = totalMove
+
+ let stylScore_Board = `<span style="color: white; 
+ word-spacing:10px; 
+ font-size: 20px; 
+ margin-bottom: 50px; 
+ margin-top:90px">${Score_Board}</span>`
+
+ document.querySelector('.js-scoreBoard').innerHTML = stylScore_Board 
+
+ let totalplay = score.wins + score.losses + score.ties
+ let styltotalplay = `Total Play: ${totalplay}`
+
+ let StylTotalplay = `<span style="color: yellowgreen; font-family: arial; font-size: 30px; margin-top: 30px;">${styltotalplay}</span>`
+ 
+ document.querySelector('.js-Total').innerHTML = StylTotalplay
+
+}
+      
+       let computerMove = '';
+     function move () {
+      const random = Math.random()
+         if (random >= 0 && random <= 1/3) {
+          computerMove = 'Cat';
+          } else if (random >= 1/3 && random < 2/3) {
+            computerMove = 'Flower';
+          } else if (random > 2/3 && random <= 1) {
+            computerMove = 'Parrot';
+          }
+     }
+     
+  </script>
+
+  <footer style="text-align: center; padding: 10px; font-size: 15px; color: #fefffe; font-family: arial;">
+ <p style="margin-bottom: 3px;">&copy 2025.Hilal Gaming Com.All Right Reserved</p>
+ <p style="margin-top: 0px;">| Designed and Developed by Sa'adah IT Limited |</p>
+</footer>
+
+</body>
+
+</html>
